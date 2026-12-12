@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-/* 家計簿 v2.0（GitHub版）／ ダーク基調・文字大きめ。収入＝緑、固定費＝濃いコーラル、流動費＝明るいコーラル、特別費＝金色、アクセント＝ティール */
+/* 家計簿 v2.0.1（GitHub版）／ ダーク基調・文字大きめ。収入＝緑、固定費＝濃いコーラル、流動費＝明るいコーラル、特別費＝金色、アクセント＝ティール */
 :root{color-scheme:dark;--bg:#1d2124;--card:#272c30;--line:#363c41;--ink:#eceff1;--mute:#9aa3a8;--acc:#4fc1c6;--in:#5cc98a;--out:#ef7a68;--fix:#b9574a;--var:#f29a8a;--spc:#e3b55b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
@@ -402,7 +402,7 @@ function renderModal(){
     ${isFix?(m.next?'<p class="note">翌月分は自動で登録済みです。継続を止めるときは、いちばん新しい月の記録でチェックを外してください。</p>':`<label class="cbx"><input type="checkbox" id="m-cont" ${m.cont?'checked':''}>来月も継続（翌月の同じ日に自動で登録）</label>`):''}
     <label>メモ<input id="m-memo" value="${esc(m.memo)}"></label>
     <p class="err" id="m-err"></p>
-    <div class="row2"><button class="pb" data-act="m-save" style="flex:1">保存</button><button class="pb sub" data-act="m-close">閉じる</button><button class="pb dg ${S.delArm?'arm':''}" data-act="m-del">${S.delArm?'削除する':'削除'}</button></div>
+    <div class="row2"><button class="pb dg ${S.delArm?'arm':''}" data-act="m-del">${S.delArm?'削除する':'削除'}</button><button class="pb sub" data-act="m-close">閉じる</button><button class="pb" data-act="m-save" style="flex:1">保存</button></div>
   </div></div>`;
 }
 function readModal(){
